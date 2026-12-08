@@ -28,7 +28,7 @@ SILVA_TRAIN <- "data/silva_nr99_v138.1_train_set.fa.gz"
 
 LEN_MIN    <- 440    # retains both length modes; ~99% of reads
 LEN_MAX    <- 470
-MIN_READS  <- 1      # as before: drop only empty samples
+MIN_READS  <- 1000   # minimum sequencing depth per sample
 PREVALENCE <- 0.10
 PSEUDO     <- 0.5
 
@@ -192,7 +192,8 @@ cat("\nReads per sample:\n"); print(summary(depth))
 
 dropped <- rownames(genus_counts)[depth < MIN_READS]
 if (length(dropped)) {
-  cat("Dropped as empty:", paste(dropped, collapse = ", "), "\n")
+  cat("Dropped below", MIN_READS, "reads (n =", length(dropped), "):",
+      paste(dropped, collapse = ", "), "\n")
 }
 genus_counts <- genus_counts[depth >= MIN_READS, , drop = FALSE]
 add_step(paste0("depth >= ", MIN_READS), genus_counts)
@@ -218,7 +219,7 @@ met_cy$ColoCare_ID <- as.character(met_cy$ColoCare_ID)
 shared <- intersect(rownames(genus_counts), met_cy$ColoCare_ID)
 cat("\nMicrobiome samples :", nrow(genus_counts), "\n")
 cat("Met/cyto cohort    :", nrow(met_cy), "\n")
-cat("Shared             :", length(shared), "   (expected: 103)\n")
+cat("Shared             :", length(shared), "   (expected: 100)\n")
 
 genus_counts <- genus_counts[shared, , drop = FALSE]
 meta <- met_cy[match(shared, met_cy$ColoCare_ID), ]
@@ -243,7 +244,7 @@ write.csv(data.frame(Genus = colnames(genus_counts),
 
 genus_filt <- genus_counts[, keep_genus, drop = FALSE]
 cat("\nGenera at >=", PREVALENCE * 100, "% prevalence:", ncol(genus_filt),
-    "of", ncol(genus_counts), "   (expected: 97)\n")
+    "of", ncol(genus_counts), "   (expected: 102)\n")
 add_step("matched + prevalence", genus_filt)
 
 # ============================================================
@@ -285,8 +286,8 @@ write.csv(track, "output/microbiome_read_tracking.csv", row.names = FALSE)
 cat("\n=== Read tracking ===\n"); print(track)
 
 cat("\n--- Checks against the earlier analysis ---\n")
-cat("  patients:", nrow(clr), "vs 103 ->",
-    ifelse(nrow(clr) == 103, "match", "DIFFERS"), "\n")
-cat("  genera  :", ncol(clr), "vs 97  ->",
-    ifelse(ncol(clr) == 97, "match", "DIFFERS"), "\n")
+cat("  patients:", nrow(clr), "vs 100 ->",
+    ifelse(nrow(clr) == 100, "match", "DIFFERS"), "\n")
+cat("  genera  :", ncol(clr), "vs 102 ->",
+    ifelse(ncol(clr) == 102, "match", "DIFFERS"), "\n")
 cat("\nSaved: output/microbiome_prepared.rds\n")
