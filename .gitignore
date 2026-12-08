@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------
+# Patient data - never commit
+# ---------------------------------------------------------------
+data/*
+!data/README.md
+
+*.xlsx
+*.xls
+*.csv
+*.rds
+*.hdf5
+
+# The exception: the trained MOFA model is needed to reproduce the
+# figures and contains no identifiable data. Uncomment to include it,
+# but check the file size first (GitHub warns above 50 MB).
+# !output/MOFA_final.hdf5
+
+# ---------------------------------------------------------------
+# Generated output
+# ---------------------------------------------------------------
+output/*
+!output/.gitkeep
+
+figures/*
+!figures/.gitkeep
+
+export/
+
+# ---------------------------------------------------------------
+# R
+# ---------------------------------------------------------------
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.Renviron
+*_cache/
+/cache/
+
+# ---------------------------------------------------------------
+# Python / conda, for the MOFA training environment
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+env/
+venv/
+
+# ---------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*~
+.vscode/
+.idea/
